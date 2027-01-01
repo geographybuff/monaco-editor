@@ -142,6 +142,35 @@ testTokenization('markdown', [
 		}
 	],
 
+	// longer runs of underscores: same check, also when the closing run is shorter
+	[
+		{
+			line: '___ hello__',
+			tokens: [{ startIndex: 0, type: '' }]
+		}
+	],
+
+	[
+		{
+			line: 'x ___ hello__ y',
+			tokens: [{ startIndex: 0, type: '' }]
+		}
+	],
+
+	[
+		{
+			line: 'x ____ hello__ y',
+			tokens: [{ startIndex: 0, type: '' }]
+		}
+	],
+
+	[
+		{
+			line: '__a_b__',
+			tokens: [{ startIndex: 0, type: 'strong.md' }]
+		}
+	],
+
 	// emphasis
 	[
 		{
